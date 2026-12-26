@@ -3,7 +3,7 @@ export { ParsonsInstructions } from "./ParsonsInstructions";
 export { ParsonsUnifiedEditor } from "./ParsonsUnifiedEditor";
 export { ParsonsTipTapEditor } from "./ParsonsTipTapEditor";
 export { ParsonsMonacoEditor } from "./ParsonsMonacoEditor";
-export { ParsonsBlocksManager } from "./ParsonsBlocksManager";
+export { ParsonsBlocksManager } from "./blocksManager/ParsonsBlocksManager";
 export { SortableBlock } from "./block/SortableBlock";
 export { BlockItem } from "./block/BlockItem";
 export { ParsonsOptions } from "./ParsonsOptions";

@@ -15,7 +15,6 @@ const rect = (top: number, height: number) => ({
 
 const buildArgs = (overrides: Partial<CollisionArgs>): CollisionArgs => {
   const droppableRects = new Map([
-    ["blocks-container", rect(0, 300)],
     ["block-a", rect(0, 40)],
     ["block-b", rect(50, 40)]
   ]);
@@ -39,33 +38,18 @@ describe("parsonsCollisionDetection", () => {
     expect(collisions[0].id).toBe("block-b");
   });
 
-  it("never targets the blocks container on keyboard drags", () => {
-    const collisions = parsonsCollisionDetection(buildArgs({ pointerCoordinates: null }));
-
-    expect(collisions.map((collision) => collision.id)).not.toContain("blocks-container");
-  });
-
   it("targets the block under the pointer for mouse drags", () => {
     const collisions = parsonsCollisionDetection(
       buildArgs({ pointerCoordinates: { x: 10, y: 60 } })
     );
 
-    expect(collisions[0].id).toBe("block-b");
+    expect(collisions.map((collision) => collision.id)).toEqual(["block-b"]);
   });
 
-  it("falls back to the blocks container when the pointer is inside it but between blocks", () => {
-    const collisions = parsonsCollisionDetection(
-      buildArgs({ pointerCoordinates: { x: 10, y: 200 } })
-    );
-
-    expect(collisions.map((collision) => collision.id)).toEqual(["blocks-container"]);
-  });
-
-  it("returns no collisions when the pointer is outside the container", () => {
-    const collisions = parsonsCollisionDetection(
-      buildArgs({ pointerCoordinates: { x: 10, y: 500 } })
-    );
-
-    expect(collisions).toEqual([]);
+  it.each([
+    ["between blocks", 45],
+    ["below the blocks", 500]
+  ])("targets nothing when the pointer is %s", (_name, y) => {
+    expect(parsonsCollisionDetection(buildArgs({ pointerCoordinates: { x: 10, y } }))).toEqual([]);
   });
 });

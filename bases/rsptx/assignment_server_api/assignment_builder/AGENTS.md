@@ -44,6 +44,9 @@ npm run test:e2e:smoke         # Playwright, @p0 tests only; see e2e/ below
 | `src/store/<feature>/` | Redux code: `<feature>.logic.ts` (slice) and `<feature>.logic.api.ts` (RTK Query `createApi` using `store/baseQuery.ts`) |
 | `src/utils/`, `src/types/` | Helpers and shared types |
 
+- Inside a screen or exercise editor, sort files into `components/`, `hooks/` and
+  `utils/`. Components of one entity share a subfolder, such as `components/block/`.
+  Details: "Inside a feature folder" in `docs/source/assignment_builder.rst`.
 - **The store is `src/store/store.ts`** (imported by `src/index.tsx`), with its
   reducers in `src/store/rootReducer.ts`. A new RTK Query API must be added to
   **both** the reducer map in `rootReducer.ts` and the middleware list in `store.ts`.
