@@ -31,9 +31,9 @@ import { ParsonsBlock } from "@/utils/preview/parsonsPreview";
 
 import { itemLabel } from "../../../utils/itemLabel";
 
-import { BlockItem } from "./BlockItem";
 import styles from "./ParsonsExercise.module.css";
-import { SortableBlock } from "./SortableBlock";
+import { BlockItem } from "./block/BlockItem";
+import { SortableBlock } from "./block/SortableBlock";
 import { parsonsCollisionDetection } from "./parsonsCollisionDetection";
 
 const MAX_INDENT_LEVELS = 10;

@@ -310,6 +310,38 @@ Path                                          What lives there
 Path aliases ``@/*``, ``@store/*`` and ``@components/*`` are configured in
 both ``tsconfig.json`` and ``vite.config.ts``.
 
+Inside a feature folder
+~~~~~~~~~~~~~~~~~~~~~~~
+
+A screen or an exercise editor keeps its own code in its own folder, sorted
+by kind.  Create a subfolder only when there is something to put in it::
+
+    ParsonsExercise/
+      ParsonsExercise.tsx        the entry component, named after the folder
+      components/                components only this feature uses
+        ParsonsOptions.tsx
+        block/                   everything that draws one block
+          BlockItem.tsx
+          BlockItem.spec.tsx
+          BlockActions.tsx
+      hooks/                     hooks only this feature uses
+        useBlockSplit.ts
+      utils/                     functions with no React state
+        lineBoundary.ts
+        lineBoundary.spec.ts
+
+* Components that make up one entity (a block, a row, a dialog) go together
+  in a subfolder of ``components/`` named after the entity, in camelCase.  A
+  component that stands alone stays directly in ``components/``.
+* Hooks and helper functions go in the feature's ``hooks/`` and ``utils/``,
+  not in the entity's folder.
+* Code that a second feature needs moves up to the nearest folder both share
+  (for exercise editors, ``CreateExercise/shared``, ``hooks`` or ``utils``),
+  or to ``src/components/ui``, ``src/hooks`` or ``src/utils``.
+
+Some older folders are laid out differently.  Follow this for new code, and
+move existing files only when you are already reworking them.
+
 Conventions
 ~~~~~~~~~~~
 
